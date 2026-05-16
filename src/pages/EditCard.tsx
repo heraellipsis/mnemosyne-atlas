@@ -4,10 +4,10 @@ import CardForm from '../components/CardForm'
 
 export default function EditCard() {
   const { id } = useParams<{ id: string }>()
-  const { state } = useData()
+  const { cards } = useData()
   const navigate = useNavigate()
 
-  const card = state.cards.find((c) => c.id === id)
+  const card = cards.find((c) => c.id === id)
 
   if (!card) {
     return (

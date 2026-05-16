@@ -8,11 +8,10 @@ import Sidebar from '../components/Sidebar'
 export default function CardDetail() {
   const { id } = useParams<{ id: string }>()
   const { cards, collections, deleteCard } = useData()
-  const state = { cards, collections }
   const navigate = useNavigate()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
 
-  const card = state.cards.find((c) => c.id === id)
+  const card = cards.find((c) => c.id === id)
 
   if (!card) {
     return (
@@ -51,7 +50,7 @@ export default function CardDetail() {
               Edit
             </button>
             <button
-              onClick={() => {
+              onClick={async () => {
                 if (window.confirm(`Delete "${card.title}"? This cannot be undone.`)) {
                   await deleteCard(card.id)
                   navigate('/')
@@ -82,8 +81,16 @@ export default function CardDetail() {
             <img
               src={card.coverImage}
               alt={card.title}
-              className="w-full max-h-64 object-cover mb-6"
-              style={{ borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-panel)' }}
+              className="block mb-6"
+              style={{
+                maxWidth: 450,
+                maxHeight: 450,
+                width: 'auto',
+                height: 'auto',
+                margin: '0 auto',
+                borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--shadow-panel)',
+              }}
             />
           )}
 
@@ -99,7 +106,7 @@ export default function CardDetail() {
               <p className="text-xs text-muted uppercase tracking-widest mb-2">In collections</p>
               <div className="flex gap-2 flex-wrap">
                 {card.collectionIds.map((colId) => {
-                  const col = state.collections.find((c) => c.id === colId)
+                  const col = collections.find((c) => c.id === colId)
                   if (!col) return null
                   return (
                     <button

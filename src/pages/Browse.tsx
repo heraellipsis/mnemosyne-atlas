@@ -5,13 +5,13 @@ import Sidebar from '../components/Sidebar'
 import CardGrid from '../components/CardGrid'
 
 export default function Browse() {
-  const { state } = useData()
+  const { cards } = useData()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
 
   const filtered =
     activeType === 'all'
-      ? state.cards
-      : state.cards.filter((c) => c.type === activeType)
+      ? cards
+      : cards.filter((c) => c.type === activeType)
 
   return (
     <div className="flex min-h-screen">

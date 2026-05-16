@@ -18,7 +18,7 @@ interface Props {
 }
 
 export default function Sidebar({ activeType, onTypeChange }: Props) {
-  const { state } = useData()
+  const { collections } = useData()
   const navigate = useNavigate()
 
   return (
@@ -63,7 +63,7 @@ export default function Sidebar({ activeType, onTypeChange }: Props) {
 
       <div className="px-3 pt-4 flex-1 overflow-y-auto">
         <p className="px-2 mb-1 text-xs text-muted uppercase tracking-widest">Collections</p>
-        <CollectionTree collections={state.collections} parentId={undefined} />
+        <CollectionTree collections={collections} parentId={undefined} />
       </div>
     </aside>
   )

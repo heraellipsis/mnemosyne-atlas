@@ -65,7 +65,7 @@ prisma/
 src/
   types.ts          — Card, Collection, CardType, TimePeriod interfaces
   api.ts            — typed fetch wrappers for all API endpoints
-  store.tsx         — DataContext; loads from API on mount, exposes addCard/updateCard/deleteCard/addCollection/updateCollection/deleteCollection
+  store.tsx         — DataContext; loads from API on mount; useData() returns { cards, collections, isLoading, addCard, updateCard, deleteCard, addCollection, updateCollection, deleteCollection } — NOT { state, dispatch }
   components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar
   pages/            — Browse, NewCard, EditCard, CardDetail, Collection, EditCollection
 ```
@@ -85,7 +85,6 @@ Uploaded images are saved to `public/uploads/` and served at `/uploads/<filename
 
 ## Hard rules
 - **Run dev server with `--host`** so the participant can view on their phone (same Wi-Fi).
-- **Local-first.** Start with `mockData.ts`. Only adopt Prisma + SQLite if the feature genuinely requires persistence.
 - **3 MVP features max.** Apply the reduction method (`reference/mvp-reduction-method.md`) when scoping.
 - **Desktop-first** (Hera explicitly chose desktop in `/initialize`).
 - **Single source of truth for design.** All visual decisions reference `design-system.md` + `tokens.css`. Never hardcode colors/spacing inline.

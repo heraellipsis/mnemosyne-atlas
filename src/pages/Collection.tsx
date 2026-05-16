@@ -9,13 +9,12 @@ import CardGrid from '../components/CardGrid'
 export default function Collection() {
   const { id } = useParams<{ id: string }>()
   const { cards, collections, deleteCollection } = useData()
-  const state = { cards, collections }
   const navigate = useNavigate()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
 
-  const collection = state.collections.find((c) => c.id === id)
-  const subCollections = state.collections.filter((c) => c.parentId === id)
-  const cardsInCollection = state.cards.filter((c) => c.collectionIds.includes(id ?? ''))
+  const collection = collections.find((c) => c.id === id)
+  const subCollections = collections.filter((c) => c.parentId === id)
+  const cardsInCollection = cards.filter((c) => c.collectionIds.includes(id ?? ''))
 
   if (!collection) {
     return (
@@ -51,7 +50,7 @@ export default function Collection() {
               Edit
             </button>
             <button
-              onClick={() => {
+              onClick={async () => {
                 if (window.confirm(`Delete "${collection.name}"? Sub-collections will become top-level and cards will be unlinked.`)) {
                   await deleteCollection(collection.id)
                   navigate('/')
