@@ -1,4 +1,7 @@
 import express from 'express'
+import multer from 'multer'
+import path from 'path'
+import fs from 'fs'
 import { PrismaClient } from '@prisma/client'
 import type { Card, Collection } from '../src/types'
 
@@ -6,6 +9,35 @@ const app = express()
 const prisma = new PrismaClient()
 
 app.use(express.json())
+
+// ── Image uploads ──────────────────────────────────────────────────────────
+
+const uploadsDir = path.join(process.cwd(), 'public', 'uploads')
+fs.mkdirSync(uploadsDir, { recursive: true })
+
+const storage = multer.diskStorage({
+  destination: uploadsDir,
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase()
+    cb(null, `${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`)
+  },
+})
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
+  fileFilter: (_req, file, cb) => {
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+    cb(null, allowed.includes(file.mimetype))
+  },
+})
+
+app.post('/api/upload', upload.single('image'), (req, res) => {
+  if (!req.file) return void res.status(400).json({ error: 'No valid image file received' })
+  res.json({ url: `/uploads/${req.file.filename}` })
+})
+
+app.use('/uploads', express.static(uploadsDir))
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 

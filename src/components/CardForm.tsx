@@ -26,10 +26,24 @@ export default function CardForm({ initialCard }: Props) {
   const [title, setTitle] = useState(initialCard?.title ?? '')
   const [description, setDescription] = useState(initialCard?.description ?? '')
   const [coverImage, setCoverImage] = useState(initialCard?.coverImage ?? '')
+  const [imageMode, setImageMode] = useState<'url' | 'upload'>('url')
+  const [uploading, setUploading] = useState(false)
   const [periodStart, setPeriodStart] = useState(initialCard?.period?.start ?? '')
   const [periodEnd, setPeriodEnd] = useState(initialCard?.period?.end ?? '')
   const [periodLabel, setPeriodLabel] = useState(initialCard?.period?.label ?? '')
   const [saving, setSaving] = useState(false)
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setUploading(true)
+    const form = new FormData()
+    form.append('image', file)
+    const res = await fetch('/api/upload', { method: 'POST', body: form })
+    const { url } = await res.json()
+    setCoverImage(url)
+    setUploading(false)
+  }
 
   const isEditing = !!initialCard
 
@@ -122,17 +136,70 @@ export default function CardForm({ initialCard }: Props) {
 
       {/* Cover image */}
       <div>
-        <label className="block text-xs text-muted uppercase tracking-widest mb-2">
-          Cover image URL
-        </label>
-        <input
-          type="url"
-          value={coverImage}
-          onChange={(e) => setCoverImage(e.target.value)}
-          placeholder="https://..."
-          className={inputClass}
-          style={{ borderRadius: 'var(--radius-md)' }}
-        />
+        <label className="block text-xs text-muted uppercase tracking-widest mb-2">Cover image</label>
+
+        {/* Mode toggle */}
+        <div className="flex mb-2 border border-border rounded overflow-hidden" style={{ borderRadius: 'var(--radius-md)', width: 'fit-content' }}>
+          {(['url', 'upload'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => setImageMode(mode)}
+              className={`px-4 py-1.5 text-xs font-semibold transition-colors ${
+                imageMode === mode
+                  ? 'bg-accent text-white'
+                  : 'bg-surface text-muted hover:text-primary'
+              }`}
+            >
+              {mode === 'url' ? 'Paste URL' : 'Upload file'}
+            </button>
+          ))}
+        </div>
+
+        {imageMode === 'url' ? (
+          <input
+            type="url"
+            value={coverImage}
+            onChange={(e) => setCoverImage(e.target.value)}
+            placeholder="https://..."
+            className={inputClass}
+            style={{ borderRadius: 'var(--radius-md)' }}
+          />
+        ) : (
+          <div>
+            <label
+              className="flex items-center gap-3 px-4 py-3 border border-border border-dashed cursor-pointer hover:bg-accent-subtle transition-colors"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              <span className="text-sm text-muted">
+                {uploading ? 'Uploading…' : 'Choose an image (JPEG, PNG, WebP, GIF · max 10 MB)'}
+              </span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={handleFileUpload}
+                className="sr-only"
+                disabled={uploading}
+              />
+            </label>
+            {coverImage && imageMode === 'upload' && (
+              <p className="mt-1 text-xs text-muted truncate">Saved: {coverImage}</p>
+            )}
+          </div>
+        )}
+
+        {/* Preview */}
+        {coverImage && (
+          <div className="mt-3">
+            <img
+              src={coverImage}
+              alt="Cover preview"
+              className="h-32 object-cover"
+              style={{ borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-card)' }}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Time period */}

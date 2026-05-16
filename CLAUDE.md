@@ -72,7 +72,9 @@ src/
 
 Routes: `/` Browse · `/card/new` · `/card/:id` · `/card/:id/edit` · `/collection/:id` · `/collection/:id/edit`
 
-Vite proxies `/api/*` → `http://localhost:3001` (configured in `vite.config.ts`).
+Vite proxies `/api/*` and `/uploads/*` → `http://localhost:3001` (configured in `vite.config.ts`).
+
+Uploaded images are saved to `public/uploads/` and served at `/uploads/<filename>`. Accepted types: JPEG, PNG, WebP, GIF. Max 10 MB. Upload endpoint: `POST /api/upload` (multipart, field name `image`).
 
 ## Current feature state
 - **Capture** — create card (type, title, description, cover image, time period)
