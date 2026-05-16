@@ -14,25 +14,31 @@ const TYPE_LABELS: Record<CardType, string> = {
   philosophy: 'Philosophy / Movement / Zeitgeist',
 }
 
-export default function CardForm() {
-  const { dispatch } = useData()
+interface Props {
+  initialCard?: Card
+}
+
+export default function CardForm({ initialCard }: Props) {
+  const { addCard, updateCard } = useData()
   const navigate = useNavigate()
 
-  const [type, setType] = useState<CardType>('thinker')
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [coverImage, setCoverImage] = useState('')
-  const [periodStart, setPeriodStart] = useState('')
-  const [periodEnd, setPeriodEnd] = useState('')
-  const [periodLabel, setPeriodLabel] = useState('')
+  const [type, setType] = useState<CardType>(initialCard?.type ?? 'thinker')
+  const [title, setTitle] = useState(initialCard?.title ?? '')
+  const [description, setDescription] = useState(initialCard?.description ?? '')
+  const [coverImage, setCoverImage] = useState(initialCard?.coverImage ?? '')
+  const [periodStart, setPeriodStart] = useState(initialCard?.period?.start ?? '')
+  const [periodEnd, setPeriodEnd] = useState(initialCard?.period?.end ?? '')
+  const [periodLabel, setPeriodLabel] = useState(initialCard?.period?.label ?? '')
+  const [saving, setSaving] = useState(false)
 
-  function handleSubmit(e: React.FormEvent) {
+  const isEditing = !!initialCard
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!title.trim()) return
+    setSaving(true)
 
-    const now = new Date().toISOString()
-    const card: Card = {
-      id: `card-${Date.now()}`,
+    const data = {
       type,
       title: title.trim(),
       description: description.trim(),
@@ -44,13 +50,16 @@ export default function CardForm() {
             label: periodLabel.trim() || undefined,
           }
         : undefined,
-      collectionIds: [],
-      createdAt: now,
-      updatedAt: now,
+      collectionIds: initialCard?.collectionIds ?? [],
     }
 
-    dispatch({ type: 'ADD_CARD', card })
-    navigate('/')
+    if (isEditing) {
+      await updateCard({ ...initialCard, ...data, updatedAt: new Date().toISOString() })
+      navigate(`/card/${initialCard.id}`)
+    } else {
+      await addCard(data)
+      navigate('/')
+    }
   }
 
   const inputClass =
@@ -172,10 +181,11 @@ export default function CardForm() {
       <div className="flex gap-3 pt-2">
         <button
           type="submit"
-          className="px-5 py-2 text-sm font-semibold text-white"
+          disabled={saving}
+          className="px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
           style={{ background: 'var(--color-accent)', borderRadius: 'var(--radius-md)' }}
         >
-          Save card
+          {saving ? 'Saving…' : isEditing ? 'Save changes' : 'Save card'}
         </button>
         <button
           type="button"

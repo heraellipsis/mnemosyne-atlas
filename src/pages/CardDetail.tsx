@@ -7,7 +7,8 @@ import Sidebar from '../components/Sidebar'
 
 export default function CardDetail() {
   const { id } = useParams<{ id: string }>()
-  const { state } = useData()
+  const { cards, collections, deleteCard } = useData()
+  const state = { cards, collections }
   const navigate = useNavigate()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
 
@@ -34,12 +35,35 @@ export default function CardDetail() {
         }}
       />
       <main className="flex-1 p-8" style={{ marginLeft: 'var(--sidebar-width)' }}>
-        <button
-          onClick={() => navigate(-1)}
-          className="text-sm text-muted hover:text-primary mb-6 block"
-        >
-          ← Back
-        </button>
+        <div className="flex items-center justify-between mb-6">
+          <button
+            onClick={() => navigate(-1)}
+            className="text-sm text-muted hover:text-primary"
+          >
+            ← Back
+          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => navigate(`/card/${card.id}/edit`)}
+              className="px-4 py-1.5 text-sm border border-border text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              Edit
+            </button>
+            <button
+              onClick={() => {
+                if (window.confirm(`Delete "${card.title}"? This cannot be undone.`)) {
+                  await deleteCard(card.id)
+                  navigate('/')
+                }
+              }}
+              className="px-4 py-1.5 text-sm border border-border text-secondary hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              Delete
+            </button>
+          </div>
+        </div>
 
         <div className="max-w-2xl">
           <CardTypeTag type={card.type} />

@@ -1,39 +1,85 @@
-import React, { createContext, useContext, useReducer } from 'react'
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import type { Card, Collection } from './types'
-import { mockCards, mockCollections } from './mockData'
+import * as api from './api'
 
-interface State {
+interface DataContextValue {
   cards: Card[]
   collections: Collection[]
+  isLoading: boolean
+  addCard: (data: Omit<Card, 'id' | 'createdAt' | 'updatedAt'>) => Promise<void>
+  updateCard: (card: Card) => Promise<void>
+  deleteCard: (id: string) => Promise<void>
+  addCollection: (data: Omit<Collection, 'id' | 'createdAt'>) => Promise<void>
+  updateCollection: (collection: Collection) => Promise<void>
+  deleteCollection: (id: string) => Promise<void>
 }
 
-type Action =
-  | { type: 'ADD_CARD'; card: Card }
-  | { type: 'ADD_COLLECTION'; collection: Collection }
-
-function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case 'ADD_CARD':
-      return { ...state, cards: [action.card, ...state.cards] }
-    case 'ADD_COLLECTION':
-      return { ...state, collections: [...state.collections, action.collection] }
-    default:
-      return state
-  }
-}
-
-const DataContext = createContext<{
-  state: State
-  dispatch: React.Dispatch<Action>
-} | null>(null)
+const DataContext = createContext<DataContextValue | null>(null)
 
 export function DataProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, {
-    cards: mockCards,
-    collections: mockCollections,
-  })
+  const [cards, setCards] = useState<Card[]>([])
+  const [collections, setCollections] = useState<Collection[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    Promise.all([api.getCards(), api.getCollections()]).then(([c, col]) => {
+      setCards(c)
+      setCollections(col)
+      setIsLoading(false)
+    })
+  }, [])
+
+  const addCard = useCallback(async (data: Omit<Card, 'id' | 'createdAt' | 'updatedAt'>) => {
+    const card = await api.createCard(data)
+    setCards((prev) => [card, ...prev])
+  }, [])
+
+  const updateCard = useCallback(async (card: Card) => {
+    const updated = await api.updateCard(card)
+    setCards((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
+  }, [])
+
+  const deleteCard = useCallback(async (id: string) => {
+    await api.deleteCard(id)
+    setCards((prev) => prev.filter((c) => c.id !== id))
+  }, [])
+
+  const addCollection = useCallback(async (data: Omit<Collection, 'id' | 'createdAt'>) => {
+    const collection = await api.createCollection(data)
+    setCollections((prev) => [...prev, collection])
+  }, [])
+
+  const updateCollection = useCallback(async (collection: Collection) => {
+    const updated = await api.updateCollection(collection)
+    setCollections((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
+  }, [])
+
+  const deleteCollection = useCallback(async (id: string) => {
+    await api.deleteCollection(id)
+    setCollections((prev) =>
+      prev
+        .filter((c) => c.id !== id)
+        .map((c) => (c.parentId === id ? { ...c, parentId: undefined } : c))
+    )
+    setCards((prev) =>
+      prev.map((c) => ({ ...c, collectionIds: c.collectionIds.filter((cid) => cid !== id) }))
+    )
+  }, [])
+
   return (
-    <DataContext.Provider value={{ state, dispatch }}>
+    <DataContext.Provider
+      value={{
+        cards,
+        collections,
+        isLoading,
+        addCard,
+        updateCard,
+        deleteCard,
+        addCollection,
+        updateCollection,
+        deleteCollection,
+      }}
+    >
       {children}
     </DataContext.Provider>
   )

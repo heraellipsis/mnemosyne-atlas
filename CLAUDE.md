@@ -40,6 +40,47 @@ You are facilitating a structured 5-phase workshop. The current phase is whichev
 
 Each command file in `.claude/commands/` has its own detailed instructions. Follow them strictly.
 
+## Quick start
+
+```bash
+npm run dev:all                      # start Vite (port 9100) + Express API (port 3001) together
+npm run dev -- --host --port 9100   # Vite only
+npm run dev:api                      # API only (tsx watch server/index.ts)
+npm run build                        # production build
+
+npm run db:migrate                   # apply schema changes (prisma migrate dev)
+npm run db:seed                      # re-seed from prisma/seed.ts
+npm run db:studio                    # open Prisma Studio GUI at localhost:5555
+```
+
+## Architecture
+
+```
+server/
+  index.ts          — Express API server (port 3001); CRUD routes for /api/cards and /api/collections
+prisma/
+  schema.prisma     — Card + Collection models (SQLite, implicit M2M via _CardToCollection)
+  seed.ts           — seeds 5 cards + 3 collections matching mock data
+  dev.db            — SQLite database file (gitignored)
+src/
+  types.ts          — Card, Collection, CardType, TimePeriod interfaces
+  api.ts            — typed fetch wrappers for all API endpoints
+  store.tsx         — DataContext; loads from API on mount, exposes addCard/updateCard/deleteCard/addCollection/updateCollection/deleteCollection
+  components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar
+  pages/            — Browse, NewCard, EditCard, CardDetail, Collection, EditCollection
+```
+
+Routes: `/` Browse · `/card/new` · `/card/:id` · `/card/:id/edit` · `/collection/:id` · `/collection/:id/edit`
+
+Vite proxies `/api/*` → `http://localhost:3001` (configured in `vite.config.ts`).
+
+## Current feature state
+- **Capture** — create card (type, title, description, cover image, time period)
+- **Edit** — edit any saved card or collection via Edit button on detail view
+- **Delete** — delete card or collection with confirmation dialog (collection delete promotes sub-collections to root and unlinks cards)
+- **Organise** — collections with one level of nesting
+- **Surface** — browse grid, filterable by card type
+
 ## Hard rules
 - **Run dev server with `--host`** so the participant can view on their phone (same Wi-Fi).
 - **Local-first.** Start with `mockData.ts`. Only adopt Prisma + SQLite if the feature genuinely requires persistence.

@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import type { CardType } from '../types'
 import { useData } from '../store'
+
 import Sidebar from '../components/Sidebar'
 import CardGrid from '../components/CardGrid'
 
 export default function Collection() {
   const { id } = useParams<{ id: string }>()
-  const { state } = useData()
+  const { cards, collections, deleteCollection } = useData()
+  const state = { cards, collections }
   const navigate = useNavigate()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
 
@@ -36,12 +38,32 @@ export default function Collection() {
         }}
       />
       <main className="flex-1 p-8" style={{ marginLeft: 'var(--sidebar-width)' }}>
-        <button
-          onClick={() => navigate(-1)}
-          className="text-sm text-muted hover:text-primary mb-6 block"
-        >
-          ← Back
-        </button>
+        <div className="flex items-center justify-between mb-6">
+          <button onClick={() => navigate(-1)} className="text-sm text-muted hover:text-primary">
+            ← Back
+          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => navigate(`/collection/${id}/edit`)}
+              className="px-4 py-1.5 text-sm border border-border text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              Edit
+            </button>
+            <button
+              onClick={() => {
+                if (window.confirm(`Delete "${collection.name}"? Sub-collections will become top-level and cards will be unlinked.`)) {
+                  await deleteCollection(collection.id)
+                  navigate('/')
+                }
+              }}
+              className="px-4 py-1.5 text-sm border border-border text-secondary hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              Delete
+            </button>
+          </div>
+        </div>
 
         <h2 className="text-2xl font-bold text-primary mb-1">{collection.name}</h2>
         {collection.description && (
