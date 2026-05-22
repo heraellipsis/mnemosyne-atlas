@@ -116,14 +116,14 @@ export default function TimelineView({ cards }: { cards: Card[] }) {
   const dated = cards
     .filter((c) => c.period?.start)
     .sort((a, b) => {
-      const d = a.period!.start.localeCompare(b.period!.start)
+      const d = parseInt(a.period!.start, 10) - parseInt(b.period!.start, 10)
       return d !== 0 ? d : a.title.localeCompare(b.title)
     })
   const undated = cards.filter((c) => !c.period?.start)
 
   if (cards.length === 0) {
     return (
-      <div className="flex items-center justify-center h-64 text-muted text-sm">
+      <div className="flex items-center justify-center h-64 text-sm" style={{ color: 'var(--color-text-muted)' }}>
         No cards yet. Create your first one.
       </div>
     )
