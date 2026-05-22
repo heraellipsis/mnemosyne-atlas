@@ -34,6 +34,8 @@ export default function Browse() {
 
           {/* View toggle */}
           <div
+            role="group"
+            aria-label="View mode"
             style={{
               display: 'flex',
               border: '1px solid var(--color-border)',
@@ -45,6 +47,7 @@ export default function Browse() {
               <button
                 key={v}
                 onClick={() => setView(v)}
+                aria-pressed={view === v}
                 style={{
                   padding: '5px 14px',
                   fontSize: 12,
