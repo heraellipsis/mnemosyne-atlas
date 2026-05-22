@@ -66,7 +66,7 @@ src/
   types.ts          — Card, Collection, CardType, TimePeriod interfaces
   api.ts            — typed fetch wrappers for all API endpoints
   store.tsx         — DataContext; loads from API on mount; useData() returns { cards, collections, isLoading, addCard, updateCard, deleteCard, addCollection, updateCollection, deleteCollection } — NOT { state, dispatch }
-  components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar
+  components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar, TimelineView
   pages/            — Browse, NewCard, EditCard, CardDetail, Collection, EditCollection
 ```
 
@@ -81,19 +81,19 @@ Uploaded images are saved to `public/uploads/` and served at `/uploads/<filename
 - **Edit** — edit any saved card or collection via Edit button on detail view
 - **Delete** — delete card or collection with confirmation dialog (collection delete promotes sub-collections to root and unlinks cards)
 - **Organise** — collections with one level of nesting
-- **Surface** — browse grid, filterable by card type
+- **Surface** — browse with Grid / Timeline view toggle, filterable by card type
 
 ## Hard rules
 - **Run dev server with `--host`** so the participant can view on their phone (same Wi-Fi).
 - **3 MVP features max.** Apply the reduction method (`reference/mvp-reduction-method.md`) when scoping.
 - **Desktop-first** (Hera explicitly chose desktop in `/initialize`).
-- **Single source of truth for design.** All visual decisions reference `design-system.md` + `tokens.css`. Never hardcode colors/spacing inline.
+- **Single source of truth for design.** All visual decisions reference `design-system.md` + `src/index.css` (CSS custom properties). Never hardcode colors/spacing inline.
 - **Plan mode before writing code.** Use `superpowers:writing-plans`, get approval, then implement.
 
 ## Design
 - **Direction:** Institutional / Clean
 - **Font:** Signika (Google Fonts, weights 400/600/700)
-- **Tokens:** `tokens.css` → extended into `tailwind.config.js`
+- **Tokens:** `src/index.css` (`:root` block) → extended into `tailwind.config.js`
 - **Design system:** `design-system.md`
 
 ## Always-on skills
