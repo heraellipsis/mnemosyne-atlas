@@ -11,9 +11,19 @@ export default function Browse() {
   const { cards } = useData()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
   const [view, setView] = useState<ViewMode>('grid')
+  const [query, setQuery] = useState('')
 
-  const filtered =
-    activeType === 'all' ? cards : cards.filter((c) => c.type === activeType)
+  const byType = activeType === 'all' ? cards : cards.filter((c) => c.type === activeType)
+  const filtered = !query.trim()
+    ? byType
+    : byType.filter((c) => {
+        const q = query.toLowerCase()
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.description.toLowerCase().includes(q) ||
+          (c.period?.label ?? '').toLowerCase().includes(q)
+        )
+      })
 
   const heading =
     activeType === 'all'
@@ -22,7 +32,12 @@ export default function Browse() {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar activeType={activeType} onTypeChange={setActiveType} />
+      <Sidebar
+        activeType={activeType}
+        onTypeChange={setActiveType}
+        query={query}
+        onQueryChange={setQuery}
+      />
       <main className="flex-1 p-8" style={{ marginLeft: 'var(--sidebar-width)' }}>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-primary">
@@ -32,7 +47,6 @@ export default function Browse() {
             </span>
           </h2>
 
-          {/* View toggle */}
           <div
             role="group"
             aria-label="View mode"
@@ -46,8 +60,8 @@ export default function Browse() {
             {(['grid', 'timeline'] as ViewMode[]).map((v, i) => (
               <button
                 key={v}
-                onClick={() => setView(v)}
                 aria-pressed={view === v}
+                onClick={() => setView(v)}
                 style={{
                   padding: '5px 14px',
                   fontSize: 12,
@@ -68,7 +82,16 @@ export default function Browse() {
           </div>
         </div>
 
-        {view === 'grid' ? (
+        {filtered.length === 0 ? (
+          <div
+            className="flex items-center justify-center h-64"
+            style={{ color: 'var(--color-text-muted)', fontSize: 14 }}
+          >
+            {query.trim()
+              ? `No results for "${query}"`
+              : 'No cards yet. Create your first one.'}
+          </div>
+        ) : view === 'grid' ? (
           <CardGrid cards={filtered} />
         ) : (
           <TimelineView cards={filtered} />
