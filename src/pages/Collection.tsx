@@ -5,12 +5,16 @@ import { useData } from '../store'
 
 import Sidebar from '../components/Sidebar'
 import CardGrid from '../components/CardGrid'
+import TimelineView from '../components/TimelineView'
+
+type ViewMode = 'grid' | 'timeline'
 
 export default function Collection() {
   const { id } = useParams<{ id: string }>()
   const { cards, collections, deleteCollection } = useData()
   const navigate = useNavigate()
   const [activeType, setActiveType] = useState<CardType | 'all'>('all')
+  const [view, setView] = useState<ViewMode>('grid')
 
   const collection = collections.find((c) => c.id === id)
   const subCollections = collections.filter((c) => c.parentId === id)
@@ -88,10 +92,47 @@ export default function Collection() {
         )}
 
         <div>
-          <p className="text-xs text-muted uppercase tracking-widest mb-4">
-            Cards <span className="normal-case">({cardsInCollection.length})</span>
-          </p>
-          <CardGrid cards={cardsInCollection} />
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs text-muted uppercase tracking-widest">
+              Cards <span className="normal-case">({cardsInCollection.length})</span>
+            </p>
+            <div
+              role="group"
+              aria-label="View mode"
+              style={{
+                display: 'flex',
+                border: '1px solid var(--color-border)',
+                borderRadius: 'var(--radius-md)',
+                overflow: 'hidden',
+              }}
+            >
+              {(['grid', 'timeline'] as ViewMode[]).map((v, i) => (
+                <button
+                  key={v}
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  style={{
+                    padding: '5px 14px',
+                    fontSize: 12,
+                    fontFamily: 'inherit',
+                    background: view === v ? 'var(--color-accent)' : 'var(--color-surface)',
+                    color: view === v ? '#fff' : 'var(--color-text-secondary)',
+                    fontWeight: view === v ? 600 : 400,
+                    border: 'none',
+                    borderRight: i === 0 ? '1px solid var(--color-border)' : 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {v === 'grid' ? 'Grid' : 'Timeline'}
+                </button>
+              ))}
+            </div>
+          </div>
+          {view === 'grid' ? (
+            <CardGrid cards={cardsInCollection} />
+          ) : (
+            <TimelineView cards={cardsInCollection} />
+          )}
         </div>
       </main>
     </div>
