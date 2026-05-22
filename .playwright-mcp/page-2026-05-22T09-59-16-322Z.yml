@@ -1,0 +1,96 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - heading "Mnemosyne Atlas" [level=1] [ref=e6]
+    - button "+ New card" [ref=e8] [cursor=pointer]
+    - textbox "Search cards…" [ref=e11]
+    - generic [ref=e12]:
+      - paragraph [ref=e13]: Type
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - button "All cards" [ref=e16] [cursor=pointer]
+        - listitem [ref=e17]:
+          - button "Keyword" [ref=e18] [cursor=pointer]
+        - listitem [ref=e19]:
+          - button "Thinker" [ref=e20] [cursor=pointer]
+        - listitem [ref=e21]:
+          - button "Artefact" [ref=e22] [cursor=pointer]
+        - listitem [ref=e23]:
+          - button "Event" [ref=e24] [cursor=pointer]
+        - listitem [ref=e25]:
+          - button "Philosophy" [ref=e26] [cursor=pointer]
+    - generic [ref=e27]:
+      - paragraph [ref=e28]: Collections
+      - list [ref=e29]:
+        - listitem [ref=e30]:
+          - link "▸ Weimar Period" [ref=e31] [cursor=pointer]:
+            - /url: /collection/cmp82wvwi0000prlwo30a4rqt
+            - generic [ref=e32]: ▸
+            - text: Weimar Period
+          - list [ref=e33]:
+            - listitem [ref=e34]:
+              - link "▸ Bauhaus" [ref=e35] [cursor=pointer]:
+                - /url: /collection/cmp82wvwm0002prlwyi57s2qr
+                - generic [ref=e36]: ▸
+                - text: Bauhaus
+        - listitem [ref=e37]:
+          - link "▸ Visual Thinking" [ref=e38] [cursor=pointer]:
+            - /url: /collection/cmp82wvwm0003prlwoxblmbo4
+            - generic [ref=e39]: ▸
+            - text: Visual Thinking
+  - main [ref=e40]:
+    - generic [ref=e41]:
+      - heading "All cards(6)" [level=2] [ref=e42]:
+        - text: All cards
+        - generic [ref=e43]: (6)
+      - group "View mode" [ref=e44]:
+        - button "Grid" [pressed] [ref=e45] [cursor=pointer]
+        - button "Timeline" [ref=e46] [cursor=pointer]
+        - button "Connection" [ref=e47] [cursor=pointer]
+    - generic [ref=e48]:
+      - link "Douglas Engelbart's Mouse Artefact Douglas Engelbart's Mouse 1964 Aby Warburg" [ref=e49] [cursor=pointer]:
+        - /url: /card/cmpgldcly0000s1oidza4y19n
+        - img "Douglas Engelbart's Mouse" [ref=e51]
+        - generic [ref=e52]:
+          - text: Artefact
+          - heading "Douglas Engelbart's Mouse" [level=3] [ref=e53]
+          - paragraph [ref=e54]: "1964"
+          - paragraph
+          - generic [ref=e56]: Aby Warburg
+      - 'link "Philosophy Kulturwissenschaft 1900–1933 · Hamburg school Cultural science as developed in the Hamburg circle around Warburg, Cassirer, and Panofsky. Distinguished from Naturwissenschaft (natural science) by its method: interpretation over measurement, symbolic forms over causal laws. Warburg''s library was organised not by author or period but by problem — a spatial argument about how ideas travel." [ref=e57] [cursor=pointer]':
+        - /url: /card/cmp82wvwr0008prlwdjbqgs1n
+        - generic [ref=e58]:
+          - text: Philosophy
+          - heading "Kulturwissenschaft" [level=3] [ref=e59]
+          - paragraph [ref=e60]: 1900–1933 · Hamburg school
+          - paragraph [ref=e61]: "Cultural science as developed in the Hamburg circle around Warburg, Cassirer, and Panofsky. Distinguished from Naturwissenschaft (natural science) by its method: interpretation over measurement, symbolic forms over causal laws. Warburg's library was organised not by author or period but by problem — a spatial argument about how ideas travel."
+      - link "Event Bauhaus founded 1919–1933 Walter Gropius founded the Staatliches Bauhaus in Weimar in 1919, merging the Grand-Ducal School of Arts and Crafts with the Weimar Academy of Fine Art. Its stated aim was to unite fine art and applied craft under one roof — the building as a Gesamtkunstwerk. Moved to Dessau in 1925, then Berlin in 1932, before being closed by the Nazis in 1933." [ref=e62] [cursor=pointer]:
+        - /url: /card/cmp82wvwr0007prlwt2z1hv7j
+        - generic [ref=e63]:
+          - text: Event
+          - heading "Bauhaus founded" [level=3] [ref=e64]
+          - paragraph [ref=e65]: 1919–1933
+          - paragraph [ref=e66]: Walter Gropius founded the Staatliches Bauhaus in Weimar in 1919, merging the Grand-Ducal School of Arts and Crafts with the Weimar Academy of Fine Art. Its stated aim was to unite fine art and applied craft under one roof — the building as a Gesamtkunstwerk. Moved to Dessau in 1925, then Berlin in 1932, before being closed by the Nazis in 1933.
+      - link "Mnemosyne Atlas (1924–1929) Artefact Mnemosyne Atlas (1924–1929) 1924–1929 Warburg's unfinished pictorial atlas. Large black cloth panels on which photographs — reproductions of artworks, coins, stamps, newspaper cuttings — were arranged and rearranged. The atlas had no fixed form; it was a thinking tool, not a finished argument. Sixty-three panels survive in photographs taken shortly before Warburg's death." [ref=e67] [cursor=pointer]:
+        - /url: /card/cmp82wvwq0006prlwe67sjc6c
+        - img "Mnemosyne Atlas (1924–1929)" [ref=e69]
+        - generic [ref=e70]:
+          - text: Artefact
+          - heading "Mnemosyne Atlas (1924–1929)" [level=3] [ref=e71]
+          - paragraph [ref=e72]: 1924–1929
+          - paragraph [ref=e73]: Warburg's unfinished pictorial atlas. Large black cloth panels on which photographs — reproductions of artworks, coins, stamps, newspaper cuttings — were arranged and rearranged. The atlas had no fixed form; it was a thinking tool, not a finished argument. Sixty-three panels survive in photographs taken shortly before Warburg's death.
+      - link "Keyword Pathosformel 1905 · Warburg's Hamburg lectures A term coined by Warburg to describe the survival and transformation of antique formulas for expressing intense emotional states — grief, ecstasy, triumph — across historical periods. The formula persists; its meaning shifts with each context. A mourning figure from a Roman sarcophagus reappears in a Renaissance lamentation with entirely different theological freight." [ref=e74] [cursor=pointer]:
+        - /url: /card/cmp82wvwp0005prlwez2l186u
+        - generic [ref=e75]:
+          - text: Keyword
+          - heading "Pathosformel" [level=3] [ref=e76]
+          - paragraph [ref=e77]: 1905 · Warburg's Hamburg lectures
+          - paragraph [ref=e78]: A term coined by Warburg to describe the survival and transformation of antique formulas for expressing intense emotional states — grief, ecstasy, triumph — across historical periods. The formula persists; its meaning shifts with each context. A mourning figure from a Roman sarcophagus reappears in a Renaissance lamentation with entirely different theological freight.
+      - 'link "Aby Warburg Thinker Aby Warburg 1866–1929 · Life German art historian (1866–1929), founder of the Kulturwissenschaftliche Bibliothek Warburg in Hamburg. Developed the concept of Pathosformel — the survival of antique emotional formulas in Renaissance art. His Mnemosyne Atlas (1924–1929) was an unfinished project: a series of large black cloth panels on which he pinned and repinned photographs, forming a moving atlas of visual memory. Douglas Engelbart''s Mouse" [ref=e79] [cursor=pointer]':
+        - /url: /card/cmp82wvwn0004prlwbxu9oh3y
+        - img "Aby Warburg" [ref=e81]
+        - generic [ref=e82]:
+          - text: Thinker
+          - heading "Aby Warburg" [level=3] [ref=e83]
+          - paragraph [ref=e84]: 1866–1929 · Life
+          - paragraph [ref=e85]: "German art historian (1866–1929), founder of the Kulturwissenschaftliche Bibliothek Warburg in Hamburg. Developed the concept of Pathosformel — the survival of antique emotional formulas in Renaissance art. His Mnemosyne Atlas (1924–1929) was an unfinished project: a series of large black cloth panels on which he pinned and repinned photographs, forming a moving atlas of visual memory."
+          - generic [ref=e87]: Douglas Engelbart's Mouse

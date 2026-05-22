@@ -1,0 +1,84 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - heading "Mnemosyne Atlas" [level=1] [ref=e6]
+    - button "+ New card" [ref=e8] [cursor=pointer]
+    - generic [ref=e9]:
+      - paragraph [ref=e10]: Type
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - button "All cards" [ref=e13] [cursor=pointer]
+        - listitem [ref=e14]:
+          - button "Keyword" [ref=e15] [cursor=pointer]
+        - listitem [ref=e16]:
+          - button "Thinker" [ref=e17] [cursor=pointer]
+        - listitem [ref=e18]:
+          - button "Artefact" [ref=e19] [cursor=pointer]
+        - listitem [ref=e20]:
+          - button "Event" [ref=e21] [cursor=pointer]
+        - listitem [ref=e22]:
+          - button "Philosophy" [ref=e23] [cursor=pointer]
+    - generic [ref=e24]:
+      - paragraph [ref=e25]: Collections
+      - list [ref=e26]:
+        - listitem [ref=e27]:
+          - link "▸ Weimar Period" [ref=e28] [cursor=pointer]:
+            - /url: /collection/cmp82wvwi0000prlwo30a4rqt
+            - generic [ref=e29]: ▸
+            - text: Weimar Period
+          - list [ref=e30]:
+            - listitem [ref=e31]:
+              - link "▸ Bauhaus" [ref=e32] [cursor=pointer]:
+                - /url: /collection/cmp82wvwm0002prlwyi57s2qr
+                - generic [ref=e33]: ▸
+                - text: Bauhaus
+        - listitem [ref=e34]:
+          - link "▸ Visual Thinking" [ref=e35] [cursor=pointer]:
+            - /url: /collection/cmp82wvwm0003prlwoxblmbo4
+            - generic [ref=e36]: ▸
+            - text: Visual Thinking
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - heading "All cards(5)" [level=2] [ref=e39]:
+        - text: All cards
+        - generic [ref=e40]: (5)
+      - generic [ref=e41]:
+        - button "Grid" [ref=e42] [cursor=pointer]
+        - button "Timeline" [ref=e43] [cursor=pointer]
+    - generic [ref=e44]:
+      - 'link "Philosophy Kulturwissenschaft 1900–1933 · Hamburg school Cultural science as developed in the Hamburg circle around Warburg, Cassirer, and Panofsky. Distinguished from Naturwissenschaft (natural science) by its method: interpretation over measurement, symbolic forms over causal laws. Warburg''s library was organised not by author or period but by problem — a spatial argument about how ideas travel." [ref=e45] [cursor=pointer]':
+        - /url: /card/cmp82wvwr0008prlwdjbqgs1n
+        - generic [ref=e46]:
+          - text: Philosophy
+          - heading "Kulturwissenschaft" [level=3] [ref=e47]
+          - paragraph [ref=e48]: 1900–1933 · Hamburg school
+          - paragraph [ref=e49]: "Cultural science as developed in the Hamburg circle around Warburg, Cassirer, and Panofsky. Distinguished from Naturwissenschaft (natural science) by its method: interpretation over measurement, symbolic forms over causal laws. Warburg's library was organised not by author or period but by problem — a spatial argument about how ideas travel."
+      - link "Event Bauhaus founded 1919–1933 Walter Gropius founded the Staatliches Bauhaus in Weimar in 1919, merging the Grand-Ducal School of Arts and Crafts with the Weimar Academy of Fine Art. Its stated aim was to unite fine art and applied craft under one roof — the building as a Gesamtkunstwerk. Moved to Dessau in 1925, then Berlin in 1932, before being closed by the Nazis in 1933." [ref=e50] [cursor=pointer]:
+        - /url: /card/cmp82wvwr0007prlwt2z1hv7j
+        - generic [ref=e51]:
+          - text: Event
+          - heading "Bauhaus founded" [level=3] [ref=e52]
+          - paragraph [ref=e53]: 1919–1933
+          - paragraph [ref=e54]: Walter Gropius founded the Staatliches Bauhaus in Weimar in 1919, merging the Grand-Ducal School of Arts and Crafts with the Weimar Academy of Fine Art. Its stated aim was to unite fine art and applied craft under one roof — the building as a Gesamtkunstwerk. Moved to Dessau in 1925, then Berlin in 1932, before being closed by the Nazis in 1933.
+      - link "Mnemosyne Atlas (1924–1929) Artefact Mnemosyne Atlas (1924–1929) 1924–1929 Warburg's unfinished pictorial atlas. Large black cloth panels on which photographs — reproductions of artworks, coins, stamps, newspaper cuttings — were arranged and rearranged. The atlas had no fixed form; it was a thinking tool, not a finished argument. Sixty-three panels survive in photographs taken shortly before Warburg's death." [ref=e55] [cursor=pointer]:
+        - /url: /card/cmp82wvwq0006prlwe67sjc6c
+        - img "Mnemosyne Atlas (1924–1929)" [ref=e57]
+        - generic [ref=e58]:
+          - text: Artefact
+          - heading "Mnemosyne Atlas (1924–1929)" [level=3] [ref=e59]
+          - paragraph [ref=e60]: 1924–1929
+          - paragraph [ref=e61]: Warburg's unfinished pictorial atlas. Large black cloth panels on which photographs — reproductions of artworks, coins, stamps, newspaper cuttings — were arranged and rearranged. The atlas had no fixed form; it was a thinking tool, not a finished argument. Sixty-three panels survive in photographs taken shortly before Warburg's death.
+      - link "Keyword Pathosformel 1905 · Warburg's Hamburg lectures A term coined by Warburg to describe the survival and transformation of antique formulas for expressing intense emotional states — grief, ecstasy, triumph — across historical periods. The formula persists; its meaning shifts with each context. A mourning figure from a Roman sarcophagus reappears in a Renaissance lamentation with entirely different theological freight." [ref=e62] [cursor=pointer]:
+        - /url: /card/cmp82wvwp0005prlwez2l186u
+        - generic [ref=e63]:
+          - text: Keyword
+          - heading "Pathosformel" [level=3] [ref=e64]
+          - paragraph [ref=e65]: 1905 · Warburg's Hamburg lectures
+          - paragraph [ref=e66]: A term coined by Warburg to describe the survival and transformation of antique formulas for expressing intense emotional states — grief, ecstasy, triumph — across historical periods. The formula persists; its meaning shifts with each context. A mourning figure from a Roman sarcophagus reappears in a Renaissance lamentation with entirely different theological freight.
+      - 'link "Aby Warburg Thinker Aby Warburg 1866–1929 · Life German art historian (1866–1929), founder of the Kulturwissenschaftliche Bibliothek Warburg in Hamburg. Developed the concept of Pathosformel — the survival of antique emotional formulas in Renaissance art. His Mnemosyne Atlas (1924–1929) was an unfinished project: a series of large black cloth panels on which he pinned and repinned photographs, forming a moving atlas of visual memory." [ref=e67] [cursor=pointer]':
+        - /url: /card/cmp82wvwn0004prlwbxu9oh3y
+        - img "Aby Warburg" [ref=e69]
+        - generic [ref=e70]:
+          - text: Thinker
+          - heading "Aby Warburg" [level=3] [ref=e71]
+          - paragraph [ref=e72]: 1866–1929 · Life
+          - paragraph [ref=e73]: "German art historian (1866–1929), founder of the Kulturwissenschaftliche Bibliothek Warburg in Hamburg. Developed the concept of Pathosformel — the survival of antique emotional formulas in Renaissance art. His Mnemosyne Atlas (1924–1929) was an unfinished project: a series of large black cloth panels on which he pinned and repinned photographs, forming a moving atlas of visual memory."

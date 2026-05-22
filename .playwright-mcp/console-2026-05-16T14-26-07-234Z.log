@@ -1,0 +1,11 @@
+[    7353ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://ponf.linkedin.com/pixel/tracking.png?reqid=66ad6cd2-1562-4cf4-9f80-0d3ebbd27c76&pageInstance=urn%3Ali%3Apage%3Ad_homepage-guest-home_jsbeacon%3BFbG9Cr2ISN2omao1zhiNvg%3D%3D&js=enabled:0
+[    7673ms] [ERROR] Access to XMLHttpRequest at 'https://www.linkedin.com/platform-telemetry/li/apfcDf' from origin 'https://sg.linkedin.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://sg.linkedin.com/:0
+[    7673ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://www.linkedin.com/platform-telemetry/li/apfcDf:0
+[    7781ms] [LOG] %c EvalError
+    at oM (https://client.protechts.net/PXdOjV695v/main.min.js:2:68828)
+    at qO (https://client.protechts.net/PXdOjV695v/main.min.js:2:74656)
+    at Ke (https://client.protechts.net/PXdOjV695v/main.min.js:2:227904)
+    at Kc (https://client.protechts.net/PXdOjV695v/main.min.js:2:227530)
+    at https://client.protechts.net/PXdOjV695v/main.min.js:2:229252
+    at https://client.protechts.net/PXdOjV695v/main.min.js:2:229258
+    at https://client.protechts.net/PXdOjV695v/main.min.js:2:229723 @ https://client.protechts.net/PXdOjV695v/main.min.js:1

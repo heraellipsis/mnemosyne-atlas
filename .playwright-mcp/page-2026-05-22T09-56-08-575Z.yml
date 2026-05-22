@@ -1,0 +1,47 @@
+- main [ref=e4]:
+  - generic [ref=e5]:
+    - heading "Edit card" [level=2] [ref=e6]
+    - paragraph [ref=e7]: Douglas Engelbart's Mouse
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]: Card type
+      - generic [ref=e11]:
+        - button "KeywordKeyword / Vocabulary" [ref=e12] [cursor=pointer]
+        - button "ThinkerThinker" [ref=e13] [cursor=pointer]
+        - button "ArtefactArtefact" [ref=e14] [cursor=pointer]
+        - button "EventEvent" [ref=e15] [cursor=pointer]
+        - button "PhilosophyPhilosophy / Movement / Zeitgeist" [ref=e16] [cursor=pointer]
+    - generic [ref=e17]:
+      - generic [ref=e18]: Title
+      - textbox "e.g. Aby Warburg" [ref=e19]: Douglas Engelbart's Mouse
+    - generic [ref=e20]:
+      - generic [ref=e21]: Description (≤500 words)
+      - textbox "Write a description..." [ref=e22]
+    - generic [ref=e23]:
+      - generic [ref=e24]: Cover image
+      - generic [ref=e25]:
+        - button "Paste URL" [ref=e26] [cursor=pointer]
+        - button "Upload file" [ref=e27] [cursor=pointer]
+      - textbox "https://..." [active] [ref=e28]: /uploads/1779434519700-2awkfbpnz7k.jpg
+      - img "Cover preview" [ref=e30]
+    - generic [ref=e31]:
+      - generic [ref=e32]: Time period
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - paragraph [ref=e35]: Start
+          - textbox "e.g. 1919" [ref=e36]: "1964"
+        - generic [ref=e37]:
+          - paragraph [ref=e38]: End (optional)
+          - textbox "e.g. 1933" [ref=e39]
+        - generic [ref=e40]:
+          - paragraph [ref=e41]: Label (optional)
+          - textbox "e.g. Weimar period" [ref=e42]
+    - generic [ref=e43]:
+      - generic [ref=e44]: Linked cards
+      - generic [ref=e67]:
+        - text: Aby Warburg
+        - button "Remove link to Aby Warburg" [ref=e68] [cursor=pointer]: ×
+      - textbox "Search cards to link…" [ref=e46]
+    - generic [ref=e47]:
+      - button "Save changes" [ref=e48] [cursor=pointer]
+      - button "Cancel" [ref=e49] [cursor=pointer]

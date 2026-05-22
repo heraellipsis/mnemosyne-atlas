@@ -67,7 +67,7 @@ export default function CardDetail() {
         <div className="max-w-2xl">
           <CardTypeTag type={card.type} />
 
-          <h1 className="text-3xl font-bold text-primary mt-2 mb-1">{card.title}</h1>
+          <h1 className="text-3xl font-semibold text-primary mt-2 mb-1">{card.title}</h1>
 
           {card.period && (
             <p className="text-sm text-muted mb-6">
@@ -81,13 +81,13 @@ export default function CardDetail() {
             <img
               src={card.coverImage}
               alt={card.title}
-              className="block mb-6"
+              className="block"
               style={{
                 maxWidth: 450,
                 maxHeight: 450,
                 width: 'auto',
                 height: 'auto',
-                margin: '0 auto',
+                margin: '0 auto 10px',
                 borderRadius: 'var(--radius-md)',
                 boxShadow: 'var(--shadow-panel)',
               }}
@@ -116,6 +116,28 @@ export default function CardDetail() {
                       style={{ borderRadius: 'var(--radius-md)' }}
                     >
                       {col.name}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          {card.linkedCardIds.length > 0 && (
+            <div className="mt-6 pt-6 border-t border-border">
+              <p className="text-xs text-muted uppercase tracking-widest mb-2">Linked cards</p>
+              <div className="flex gap-2 flex-wrap">
+                {card.linkedCardIds.map((lid) => {
+                  const linked = cards.find((c) => c.id === lid)
+                  if (!linked) return null
+                  return (
+                    <button
+                      key={lid}
+                      onClick={() => navigate(`/card/${lid}`)}
+                      className="px-3 py-1 text-xs text-accent border border-border hover:bg-accent-subtle transition-colors"
+                      style={{ borderRadius: 'var(--radius-md)' }}
+                    >
+                      {linked.title}
                     </button>
                   )
                 })}

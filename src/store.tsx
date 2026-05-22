@@ -36,12 +36,28 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const updateCard = useCallback(async (card: Card) => {
     const updated = await api.updateCard(card)
-    setCards((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
+    setCards((prev) => {
+      const oldCard = prev.find((c) => c.id === updated.id)
+      const oldLinked = new Set(oldCard?.linkedCardIds ?? [])
+      const newLinked = new Set(updated.linkedCardIds)
+      const added = updated.linkedCardIds.filter((id) => !oldLinked.has(id))
+      const removed = (oldCard?.linkedCardIds ?? []).filter((id) => !newLinked.has(id))
+      return prev.map((c) => {
+        if (c.id === updated.id) return updated
+        if (added.includes(c.id)) return { ...c, linkedCardIds: [...new Set([...c.linkedCardIds, updated.id])] }
+        if (removed.includes(c.id)) return { ...c, linkedCardIds: c.linkedCardIds.filter((id) => id !== updated.id) }
+        return c
+      })
+    })
   }, [])
 
   const deleteCard = useCallback(async (id: string) => {
     await api.deleteCard(id)
-    setCards((prev) => prev.filter((c) => c.id !== id))
+    setCards((prev) =>
+      prev
+        .filter((c) => c.id !== id)
+        .map((c) => ({ ...c, linkedCardIds: c.linkedCardIds.filter((lid) => lid !== id) }))
+    )
   }, [])
 
   const addCollection = useCallback(async (data: Omit<Collection, 'id' | 'createdAt'>) => {

@@ -1,0 +1,56 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - heading "Mnemosyne Atlas" [level=1] [ref=e6]
+    - button "+ New card" [ref=e8] [cursor=pointer]
+    - generic [ref=e9]:
+      - paragraph [ref=e10]: Type
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - button "All cards" [ref=e13] [cursor=pointer]
+        - listitem [ref=e14]:
+          - button "Keyword" [ref=e15] [cursor=pointer]
+        - listitem [ref=e16]:
+          - button "Thinker" [ref=e17] [cursor=pointer]
+        - listitem [ref=e18]:
+          - button "Artefact" [ref=e19] [cursor=pointer]
+        - listitem [ref=e20]:
+          - button "Event" [ref=e21] [cursor=pointer]
+        - listitem [ref=e22]:
+          - button "Philosophy" [ref=e23] [cursor=pointer]
+    - generic [ref=e24]:
+      - paragraph [ref=e25]: Collections
+      - list [ref=e26]:
+        - listitem [ref=e27]:
+          - link "▸ Weimar Period" [ref=e28] [cursor=pointer]:
+            - /url: /collection/cmp82wvwi0000prlwo30a4rqt
+            - generic [ref=e29]: ▸
+            - text: Weimar Period
+          - list [ref=e30]:
+            - listitem [ref=e31]:
+              - link "▸ Bauhaus" [ref=e32] [cursor=pointer]:
+                - /url: /collection/cmp82wvwm0002prlwyi57s2qr
+                - generic [ref=e33]: ▸
+                - text: Bauhaus
+        - listitem [ref=e34]:
+          - link "▸ Visual Thinking" [ref=e35] [cursor=pointer]:
+            - /url: /collection/cmp82wvwm0003prlwoxblmbo4
+            - generic [ref=e36]: ▸
+            - text: Visual Thinking
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - button "← Back" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - button "Edit" [ref=e41] [cursor=pointer]
+        - button "Delete" [ref=e42] [cursor=pointer]
+    - generic [ref=e43]:
+      - text: Thinker
+      - heading "Aby Warburg" [level=1] [ref=e44]
+      - paragraph [ref=e45]: 1866–1929 · Life
+      - img "Aby Warburg" [ref=e46]
+      - generic [ref=e47]: "German art historian (1866–1929), founder of the Kulturwissenschaftliche Bibliothek Warburg in Hamburg. Developed the concept of Pathosformel — the survival of antique emotional formulas in Renaissance art. His Mnemosyne Atlas (1924–1929) was an unfinished project: a series of large black cloth panels on which he pinned and repinned photographs, forming a moving atlas of visual memory."
+      - generic [ref=e48]:
+        - paragraph [ref=e49]: In collections
+        - button "Visual Thinking" [ref=e51] [cursor=pointer]
+      - generic [ref=e52]:
+        - paragraph [ref=e53]: Linked cards
+        - button "Douglas Engelbart's Mouse" [ref=e55] [cursor=pointer]

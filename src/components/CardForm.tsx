@@ -19,7 +19,7 @@ interface Props {
 }
 
 export default function CardForm({ initialCard }: Props) {
-  const { addCard, updateCard } = useData()
+  const { addCard, updateCard, cards } = useData()
   const navigate = useNavigate()
 
   const [type, setType] = useState<CardType>(initialCard?.type ?? 'thinker')
@@ -32,6 +32,9 @@ export default function CardForm({ initialCard }: Props) {
   const [periodEnd, setPeriodEnd] = useState(initialCard?.period?.end ?? '')
   const [periodLabel, setPeriodLabel] = useState(initialCard?.period?.label ?? '')
   const [saving, setSaving] = useState(false)
+  const [linkedCardIds, setLinkedCardIds] = useState<string[]>(initialCard?.linkedCardIds ?? [])
+  const [linkSearch, setLinkSearch] = useState('')
+  const [linkDropdownOpen, setLinkDropdownOpen] = useState(false)
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -65,6 +68,7 @@ export default function CardForm({ initialCard }: Props) {
           }
         : undefined,
       collectionIds: initialCard?.collectionIds ?? [],
+      linkedCardIds,
     }
 
     if (isEditing) {
@@ -158,7 +162,7 @@ export default function CardForm({ initialCard }: Props) {
 
         {imageMode === 'url' ? (
           <input
-            type="url"
+            type="text"
             value={coverImage}
             onChange={(e) => setCoverImage(e.target.value)}
             placeholder="https://..."
@@ -242,6 +246,132 @@ export default function CardForm({ initialCard }: Props) {
             />
           </div>
         </div>
+      </div>
+
+      {/* Linked cards */}
+      <div>
+        <label className="block text-xs text-muted uppercase tracking-widest mb-2">Linked cards</label>
+
+        {linkedCardIds.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {linkedCardIds.map((lid) => {
+              const linked = cards.find((c) => c.id === lid)
+              if (!linked) return null
+              return (
+                <span
+                  key={lid}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    padding: '2px 8px',
+                    fontSize: 12,
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-accent-subtle)',
+                    color: 'var(--color-accent)',
+                  }}
+                >
+                  {linked.title}
+                  <button
+                    type="button"
+                    onClick={() => setLinkedCardIds((prev) => prev.filter((id) => id !== lid))}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      color: 'var(--color-text-muted)',
+                      fontSize: 14,
+                      lineHeight: 1,
+                      padding: 0,
+                    }}
+                    aria-label={`Remove link to ${linked.title}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              )
+            })}
+          </div>
+        )}
+
+        <div style={{ position: 'relative' }}>
+          <input
+            type="text"
+            value={linkSearch}
+            onChange={(e) => { setLinkSearch(e.target.value); setLinkDropdownOpen(true) }}
+            onFocus={() => setLinkDropdownOpen(true)}
+            onBlur={() => setTimeout(() => setLinkDropdownOpen(false), 150)}
+            placeholder="Search cards to link…"
+            className={inputClass}
+            style={{ borderRadius: 'var(--radius-md)' }}
+          />
+          {linkDropdownOpen && (() => {
+            const candidates = cards.filter(
+              (c) =>
+                c.id !== initialCard?.id &&
+                !linkedCardIds.includes(c.id) &&
+                (linkSearch.trim() === '' || c.title.toLowerCase().includes(linkSearch.toLowerCase()))
+            )
+            return candidates.length > 0 ? (
+              <ul
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: 0,
+                  right: 0,
+                  zIndex: 10,
+                  background: 'var(--color-surface)',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: 'var(--radius-md)',
+                  boxShadow: 'var(--shadow-panel)',
+                  maxHeight: 200,
+                  overflowY: 'auto',
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0,
+                }}
+              >
+                {candidates.slice(0, 20).map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onMouseDown={() => {
+                        setLinkedCardIds((prev) => [...prev, c.id])
+                        setLinkSearch('')
+                      }}
+                      style={{
+                        width: '100%',
+                        textAlign: 'left',
+                        padding: '7px 12px',
+                        fontSize: 13,
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        color: 'var(--color-text-primary)',
+                        fontFamily: 'inherit',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                      }}
+                      className="hover:bg-accent-subtle"
+                    >
+                      <span style={{ fontSize: 10, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
+                        {c.type}
+                      </span>
+                      {c.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null
+          })()}
+        </div>
+        {linkSearch.trim() !== '' && cards.filter(
+          (c) => c.id !== initialCard?.id && !linkedCardIds.includes(c.id) && c.title.toLowerCase().includes(linkSearch.toLowerCase())
+        ).length === 0 && (
+          <p className="text-xs text-muted mt-1">No matching cards found.</p>
+        )}
       </div>
 
       {/* Actions */}

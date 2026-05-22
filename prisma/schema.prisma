@@ -20,6 +20,9 @@ model Card {
   updatedAt   DateTime @updatedAt
 
   collections Collection[]
+
+  linkedTo   Card[] @relation("CardLinks")
+  linkedFrom Card[] @relation("CardLinks")
 }
 
 model Collection {

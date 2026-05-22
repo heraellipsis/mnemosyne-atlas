@@ -11,26 +11,15 @@
 
 ## Always-on response style — APPLIES TO EVERY MESSAGE
 
-These two formats are mandatory. Use them in every response where applicable.
-
-| Type | Emoji | Color | When to use |
-|---|---|---|---|
-| **Action required** | ⚠️ | yellow | Anything the user must do (paste, click, decide, install). Use numbered steps. |
-| **Info / tip** | ℹ️ | blue | Explanations, context, suggestions, "by the way" notes. |
-
-In terminal output, wrap colored text with ANSI codes:
-- Yellow: `\033[1;33m...text...\033[0m`
-- Blue: `\033[1;34m...text...\033[0m`
-
-When writing markdown lines that the terminal renders, prefix with the emoji and bold the type, e.g.:
-- `⚠️ **REQUIRE USER ACTION**: ...`
-- `ℹ️ **Info**: ...`
+Mandatory in every response: ⚠️ for actions (numbered steps), ℹ️ for info/tips.
+Terminal ANSI: yellow `\033[1;33m...\033[0m` · blue `\033[1;34m...\033[0m`
+Markdown prefix: `⚠️ **REQUIRE USER ACTION**: ...` / `ℹ️ **Info**: ...`
 
 ## Concise rule
 This person is a first-time Claude Code user. Be brief. **One sentence per step.** No long preambles. No emoji other than ⚠️ and ℹ️.
 
 ## Workflow phase
-You are facilitating a structured 5-phase workshop. The current phase is whichever slash command was last invoked:
+5-phase workshop — current phase = last slash command invoked:
 
 1. `/setup` — install plugins/skills, greet
 2. `/initialize` — clarify, design system, plan, scaffold, run on phone
@@ -59,14 +48,14 @@ npm run db:studio                    # open Prisma Studio GUI at localhost:5555
 server/
   index.ts          — Express API server (port 3001); CRUD routes for /api/cards and /api/collections
 prisma/
-  schema.prisma     — Card + Collection models (SQLite, implicit M2M via _CardToCollection)
-  seed.ts           — seeds 5 cards + 3 collections matching mock data
+  schema.prisma     — Card + Collection models (SQLite, implicit M2M via _CardToCollection and _CardLinks)
+  seed.ts           — seeds cards + 3 collections matching mock data
   dev.db            — SQLite database file (gitignored)
 src/
   types.ts          — Card, Collection, CardType, TimePeriod interfaces
   api.ts            — typed fetch wrappers for all API endpoints
   store.tsx         — DataContext; loads from API on mount; useData() returns { cards, collections, isLoading, addCard, updateCard, deleteCard, addCollection, updateCollection, deleteCollection } — NOT { state, dispatch }
-  components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar, TimelineView
+  components/       — CardTypeTag, CardItem, CardGrid, CardForm, CollectionTree, Sidebar, TimelineView, ConnectionView
   pages/            — Browse, NewCard, EditCard, CardDetail, Collection, EditCollection
 ```
 
@@ -74,14 +63,22 @@ Routes: `/` Browse · `/card/new` · `/card/:id` · `/card/:id/edit` · `/collec
 
 Vite proxies `/api/*` and `/uploads/*` → `http://localhost:3001` (configured in `vite.config.ts`).
 
-Uploaded images are saved to `public/uploads/` and served at `/uploads/<filename>`. Accepted types: JPEG, PNG, WebP, GIF. Max 10 MB. Upload endpoint: `POST /api/upload` (multipart, field name `image`).
+Upload endpoint: `POST /api/upload` (multipart, field `image`) → saved to `public/uploads/`, served at `/uploads/<filename>`.
 
 ## Current feature state
 - **Capture** — create card (type, title, description, cover image, time period)
 - **Edit** — edit any saved card or collection via Edit button on detail view
 - **Delete** — delete card or collection with confirmation dialog (collection delete promotes sub-collections to root and unlinks cards)
 - **Organise** — collections with one level of nesting
-- **Surface** — browse with Grid / Timeline view toggle, filterable by card type
+- **Surface** — browse + collections with Grid / Timeline / Connection view toggle; Browse has live keyword search (title, description, period label) and type filter
+- **Connect** — cards link to each other (many-to-many, bidirectional); edit form has multi-select search; linked cards shown on card thumbnail chips, card detail section, and Connection node graph view (`@xyflow/react`)
+
+## Gotchas
+- `Sidebar` search input only renders when Browse passes `query` + `onQueryChange` props — Collection deliberately omits them.
+- The "never hardcode inline" rule applies to design tokens (colors, radii, shadows). Layout-only values like `10px` padding are fine inline when no token exists.
+- `useNodesState`/`useEdgesState` (React Flow) initialize once — when `updateCard` changes linked cards, `store.tsx` must also mirror the bidirectional change to other cards in memory (not just the saved card).
+- `ConnectionView` container needs explicit height (`calc(100vh - 160px)`) — React Flow's canvas collapses to 0 height without it. Custom node types must be defined outside the component or memoised to avoid React Flow error #002.
+- `CardForm` cover image input is `type="text"` (not `type="url"`) because upload paths are relative (`/uploads/...`) and fail browser URL validation.
 
 ## Hard rules
 - **Run dev server with `--host`** so the participant can view on their phone (same Wi-Fi).

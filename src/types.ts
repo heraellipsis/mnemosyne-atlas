@@ -19,6 +19,7 @@ export interface Card {
   coverImage?: string
   period?: TimePeriod
   collectionIds: string[]
+  linkedCardIds: string[]
   createdAt: string
   updatedAt: string
 }

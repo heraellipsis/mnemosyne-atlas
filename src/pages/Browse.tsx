@@ -4,8 +4,9 @@ import { useData } from '../store'
 import Sidebar from '../components/Sidebar'
 import CardGrid from '../components/CardGrid'
 import TimelineView from '../components/TimelineView'
+import ConnectionView from '../components/ConnectionView'
 
-type ViewMode = 'grid' | 'timeline'
+type ViewMode = 'grid' | 'timeline' | 'connection'
 
 export default function Browse() {
   const { cards } = useData()
@@ -40,7 +41,7 @@ export default function Browse() {
       />
       <main className="flex-1 p-8" style={{ marginLeft: 'var(--sidebar-width)' }}>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-primary">
+          <h2 className="text-2xl font-medium text-primary">
             {heading}
             <span className="ml-2 text-base font-normal text-muted">
               ({filtered.length})
@@ -57,7 +58,7 @@ export default function Browse() {
               overflow: 'hidden',
             }}
           >
-            {(['grid', 'timeline'] as ViewMode[]).map((v, i) => (
+            {(['grid', 'timeline', 'connection'] as ViewMode[]).map((v, i) => (
               <button
                 key={v}
                 aria-pressed={view === v}
@@ -72,11 +73,11 @@ export default function Browse() {
                   fontWeight: view === v ? 600 : 400,
                   border: 'none',
                   borderRight:
-                    i === 0 ? '1px solid var(--color-border)' : 'none',
+                    i < 2 ? '1px solid var(--color-border)' : 'none',
                   cursor: 'pointer',
                 }}
               >
-                {v === 'grid' ? 'Grid' : 'Timeline'}
+                {v === 'grid' ? 'Grid' : v === 'timeline' ? 'Timeline' : 'Connection'}
               </button>
             ))}
           </div>
@@ -93,8 +94,10 @@ export default function Browse() {
           </div>
         ) : view === 'grid' ? (
           <CardGrid cards={filtered} />
-        ) : (
+        ) : view === 'timeline' ? (
           <TimelineView cards={filtered} />
+        ) : (
+          <ConnectionView cards={filtered} />
         )}
       </main>
     </div>

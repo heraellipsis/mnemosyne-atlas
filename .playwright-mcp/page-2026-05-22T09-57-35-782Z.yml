@@ -1,0 +1,52 @@
+- generic [ref=e69]:
+  - complementary [ref=e70]:
+    - heading "Mnemosyne Atlas" [level=1] [ref=e72]
+    - button "+ New card" [ref=e74] [cursor=pointer]
+    - generic [ref=e75]:
+      - paragraph [ref=e76]: Type
+      - list [ref=e77]:
+        - listitem [ref=e78]:
+          - button "All cards" [ref=e79] [cursor=pointer]
+        - listitem [ref=e80]:
+          - button "Keyword" [ref=e81] [cursor=pointer]
+        - listitem [ref=e82]:
+          - button "Thinker" [ref=e83] [cursor=pointer]
+        - listitem [ref=e84]:
+          - button "Artefact" [ref=e85] [cursor=pointer]
+        - listitem [ref=e86]:
+          - button "Event" [ref=e87] [cursor=pointer]
+        - listitem [ref=e88]:
+          - button "Philosophy" [ref=e89] [cursor=pointer]
+    - generic [ref=e90]:
+      - paragraph [ref=e91]: Collections
+      - list [ref=e92]:
+        - listitem [ref=e93]:
+          - link "▸ Weimar Period" [ref=e94] [cursor=pointer]:
+            - /url: /collection/cmp82wvwi0000prlwo30a4rqt
+            - generic [ref=e95]: ▸
+            - text: Weimar Period
+          - list [ref=e96]:
+            - listitem [ref=e97]:
+              - link "▸ Bauhaus" [ref=e98] [cursor=pointer]:
+                - /url: /collection/cmp82wvwm0002prlwyi57s2qr
+                - generic [ref=e99]: ▸
+                - text: Bauhaus
+        - listitem [ref=e100]:
+          - link "▸ Visual Thinking" [ref=e101] [cursor=pointer]:
+            - /url: /collection/cmp82wvwm0003prlwoxblmbo4
+            - generic [ref=e102]: ▸
+            - text: Visual Thinking
+  - main [ref=e103]:
+    - generic [ref=e104]:
+      - button "← Back" [ref=e105] [cursor=pointer]
+      - generic [ref=e106]:
+        - button "Edit" [ref=e107] [cursor=pointer]
+        - button "Delete" [ref=e108] [cursor=pointer]
+    - generic [ref=e109]:
+      - text: Artefact
+      - heading "Douglas Engelbart's Mouse" [level=1] [ref=e110]
+      - paragraph [ref=e111]: "1964"
+      - img "Douglas Engelbart's Mouse" [ref=e112]
+      - generic [ref=e113]:
+        - paragraph [ref=e114]: Linked cards
+        - button "Aby Warburg" [ref=e116] [cursor=pointer]

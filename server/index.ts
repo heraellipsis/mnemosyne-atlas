@@ -43,9 +43,15 @@ app.use('/uploads', express.static(uploadsDir))
 
 type PrismaCard = Awaited<ReturnType<typeof prisma.card.findFirst>> & {
   collections: { id: string }[]
+  linkedTo: { id: string }[]
+  linkedFrom: { id: string }[]
 }
 
 function toCard(p: NonNullable<PrismaCard>): Card {
+  const linkedCardIds = [...new Set([
+    ...p.linkedTo.map((c) => c.id),
+    ...p.linkedFrom.map((c) => c.id),
+  ])]
   return {
     id: p.id,
     type: p.type as Card['type'],
@@ -56,6 +62,7 @@ function toCard(p: NonNullable<PrismaCard>): Card {
       ? { start: p.periodStart, end: p.periodEnd ?? undefined, label: p.periodLabel ?? undefined }
       : undefined,
     collectionIds: p.collections.map((c) => c.id),
+    linkedCardIds,
     createdAt: p.createdAt.toISOString(),
     updatedAt: p.updatedAt.toISOString(),
   }
@@ -77,14 +84,18 @@ function toCollection(p: NonNullable<PrismaCollection>): Collection {
 
 app.get('/api/cards', async (_req, res) => {
   const cards = await prisma.card.findMany({
-    include: { collections: { select: { id: true } } },
+    include: {
+      collections: { select: { id: true } },
+      linkedTo: { select: { id: true } },
+      linkedFrom: { select: { id: true } },
+    },
     orderBy: { createdAt: 'desc' },
   })
   res.json(cards.map(toCard))
 })
 
 app.post('/api/cards', async (req, res) => {
-  const { type, title, description, coverImage, period, collectionIds = [] } = req.body as Card
+  const { type, title, description, coverImage, period, collectionIds = [], linkedCardIds = [] } = req.body as Card
   const card = await prisma.card.create({
     data: {
       type,
@@ -97,15 +108,22 @@ app.post('/api/cards', async (req, res) => {
       collections: collectionIds.length
         ? { connect: collectionIds.map((id: string) => ({ id })) }
         : undefined,
+      linkedTo: linkedCardIds.length
+        ? { connect: linkedCardIds.map((id: string) => ({ id })) }
+        : undefined,
     },
-    include: { collections: { select: { id: true } } },
+    include: {
+      collections: { select: { id: true } },
+      linkedTo: { select: { id: true } },
+      linkedFrom: { select: { id: true } },
+    },
   })
   res.status(201).json(toCard(card))
 })
 
 app.put('/api/cards/:id', async (req, res) => {
   const { id } = req.params
-  const { type, title, description, coverImage, period, collectionIds = [] } = req.body as Card
+  const { type, title, description, coverImage, period, collectionIds = [], linkedCardIds = [] } = req.body as Card
   const card = await prisma.card.update({
     where: { id },
     data: {
@@ -117,8 +135,13 @@ app.put('/api/cards/:id', async (req, res) => {
       periodEnd: period?.end ?? null,
       periodLabel: period?.label ?? null,
       collections: { set: collectionIds.map((cid: string) => ({ id: cid })) },
+      linkedTo: { set: linkedCardIds.map((lid: string) => ({ id: lid })) },
     },
-    include: { collections: { select: { id: true } } },
+    include: {
+      collections: { select: { id: true } },
+      linkedTo: { select: { id: true } },
+      linkedFrom: { select: { id: true } },
+    },
   })
   res.json(toCard(card))
 })
